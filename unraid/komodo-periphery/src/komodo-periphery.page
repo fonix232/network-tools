@@ -512,7 +512,7 @@ function kp_row(array $cv, string $key, string $type, string $label, string $def
 <?php kp_row($kp_cv, 'container_stats_polling_rate', 'select', 'Container stats rate', '30-sec',        'How often container stats are polled.',
     ['1-sec','2-sec','5-sec','10-sec','30-sec','1-min','5-min','15-min','30-min','1-hr']); ?>
 <?php kp_row($kp_cv, 'legacy_compose_cli',   'bool',   'Legacy compose CLI',          'false',          'Use `docker-compose` instead of `docker compose`.'); ?>
-<?php kp_row($kp_cv, 'include_disk_mounts',  'array',  'Include disk mounts',         '[]',             'Only report these mount paths in disk stats. Leave empty for all.'); ?>
+<?php kp_row($kp_cv, 'include_disk_mounts',  'array',  'Include disk mounts',         '[]',             'Only report these mount paths in disk stats. Leave empty to report the disks and pools Unraid has mounted.'); ?>
 <?php kp_row($kp_cv, 'exclude_disk_mounts',  'array',  'Exclude disk mounts',         '[]',             'Exclude these mount paths from disk stats.'); ?>
 <?php kp_row($kp_cv, 'pretty_startup_config','bool',   'Pretty startup config log',   'false',          'Print startup config in multi-line human-readable format.'); ?>
 

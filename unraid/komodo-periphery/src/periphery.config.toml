@@ -49,5 +49,7 @@ logging.stdio = "standard"
 # DISKS  #
 ##########
 
-## Only report these mount points in the disk view.
-include_disk_mounts = ["/mnt/user", "/boot"]
+## Left unset, the plugin reports every disk, pool and the flash drive Unraid
+## has mounted (e.g. /boot, /mnt/data), read from Unraid's disk state at start.
+## Set it to report a fixed list instead.
+# include_disk_mounts = ["/boot", "/mnt/data"]
