@@ -144,7 +144,14 @@ stop() {
         return 0
     fi
     echo "Stopping komodo-periphery..."
-    kill "$(cat "$PIDFILE")" && rm -f "$PIDFILE"
+    local pid i=0
+    pid="$(cat "$PIDFILE")"
+    kill "$pid"
+    # Wait for it to exit: a restart that starts before port 8120 is released
+    # fails with "Address already in use" and leaves Periphery down.
+    while kill -0 "$pid" 2>/dev/null && [ $i -lt 30 ]; do sleep 0.5; i=$((i + 1)); done
+    kill -0 "$pid" 2>/dev/null && kill -9 "$pid"
+    rm -f "$PIDFILE"
     stop_watch
     crontab -l 2>/dev/null | grep -v 'komodo-periphery.*save' | crontab -
     save
