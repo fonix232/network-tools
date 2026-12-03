@@ -58,9 +58,21 @@ jobs:
 
       - name: Set version variables
         id: vars
+        env:
+          PREFIX: ${{ inputs.tag_prefix }}
         run: |
-          VER="$(date -u +%Y.%m.%d)"
-          TAG="${{ inputs.tag_prefix }}-$VER"
+          set -euo pipefail
+          # A second release on the same day needs a new version, or Unraid's
+          # updater (strcmp on the version string) never offers it. Letter
+          # suffixes sort correctly as strings: 2026.12.03 < 2026.12.03a < 2026.12.04.
+          DATE="$(date -u +%Y.%m.%d)"
+          TAKEN="$(git ls-remote --tags origin | sed -n 's|.*refs/tags/||p')"
+          VER=""
+          for s in '' a b c d e f g h i j k l m n o p q r s t u v w x y z; do
+            if ! printf '%s\n' "$TAKEN" | grep -qxF "$PREFIX-$DATE$s"; then VER="$DATE$s"; break; fi
+          done
+          [ -n "$VER" ] || { echo "::error::27 releases of $PREFIX today; no version left"; exit 1; }
+          TAG="$PREFIX-$VER"
           echo "version=$VER" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
