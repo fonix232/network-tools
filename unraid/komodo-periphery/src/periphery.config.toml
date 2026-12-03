@@ -11,6 +11,10 @@
 
 root_directory = "/etc/komodo"
 
+## Builds default to /etc/komodo/builds, in RAM: they are not kept on flash and
+## are cloned again after a reboot. Point this at a pool to keep them, e.g.
+# build_dir = "/mnt/<pool>/komodo/builds"
+
 ########
 # AUTH #
 ########

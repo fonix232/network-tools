@@ -20,7 +20,8 @@ setup() {
     # Restore /etc/komodo from flash if present (keys, SSL certs, config)
     if [ -d "$KOMODO_SRC" ] && [ -n "$(ls -A "$KOMODO_SRC" 2>/dev/null)" ]; then
         mkdir -p "$KOMODO"
-        cp -rp "$KOMODO_SRC"/. "$KOMODO"/ 2>/dev/null || true
+        # builds/ is never restored (see save); an old flash copy is just ignored.
+        rsync -rtp --exclude=/builds/ "$KOMODO_SRC"/ "$KOMODO"/ 2>/dev/null || true
     fi
 }
 
@@ -39,7 +40,9 @@ save() {
         save_keys
         # Only changed files: rewriting unchanged files on FAT flash is what
         # exposes them to an unclean shutdown. Keys are handled by save_keys.
-        rsync -rt --modify-window=2 --exclude=/keys/ "$KOMODO"/ "$KOMODO_SRC"/ 2>/dev/null || true
+        # builds/ (default build_dir) is git clones Komodo re-creates: hundreds of MB
+        # of churn on flash for nothing. Point build_dir at a pool to keep them.
+        rsync -rt --modify-window=2 --exclude=/keys/ --exclude=/builds/ "$KOMODO"/ "$KOMODO_SRC"/ 2>/dev/null || true
     fi
 }
 
